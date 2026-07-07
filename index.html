@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrustScore — Prospect Assist AI | IDBI Innovate 2026</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="brand-strip"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 8h20L12 2z" fill="currentColor"/>
+        <rect x="4" y="9" width="2.4" height="10" fill="currentColor"/>
+        <rect x="10.8" y="9" width="2.4" height="10" fill="currentColor"/>
+        <rect x="17.6" y="9" width="2.4" height="10" fill="currentColor"/>
+        <rect x="2" y="20" width="20" height="2" fill="currentColor"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <strong>TrustScore</strong>
+      <span>Prospect Assist AI · IDBI Innovate 2026</span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="apply">Apply</button>
+    <button class="tab" data-tab="pipeline">Live Pipeline</button>
+    <button class="tab" data-tab="console">RM Console</button>
+    <button class="tab" data-tab="impact">Impact</button>
+    <button class="tab" data-tab="about">How it works</button>
+  </nav>
+  <span class="demo-badge">DEMO · SYNTHETIC DATA</span>
+</header>
+
+<main>
+
+  <!-- ============ APPLY ============ -->
+  <section class="view active" id="view-apply">
+    <div class="panel-hero">
+      <h1>Score intent and capacity — before an RM spends a minute.</h1>
+      <p>This is a working prototype of the TrustScore engine. Fill in a demo application below and watch the
+      full signal pipeline run against mock data sources (WhatsApp, Video KYC, Voice callback, CIBIL, Account
+      Aggregator). Nothing here touches a real bureau, bank, or phone number.</p>
+    </div>
+
+    <form id="apply-form" class="card form-card">
+      <div class="field">
+        <label for="name">Applicant name (demo only)</label>
+        <input id="name" type="text" placeholder="e.g. Rohit Sharma" required />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="amount">Loan amount (₹)</label>
+          <input id="amount" type="number" min="10000" step="5000" placeholder="450000" required />
+        </div>
+        <div class="field">
+          <label for="tenure">Tenure (months)</label>
+          <input id="tenure" type="number" min="6" max="84" placeholder="36" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="purpose">Stated purpose</label>
+        <select id="purpose" required>
+          <option value="">Select purpose</option>
+          <option>Home renovation</option>
+          <option>Wedding expenses</option>
+          <option>Medical emergency</option>
+          <option>Debt consolidation</option>
+          <option>Travel</option>
+          <option>Business working capital</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Submit application &amp; run TrustScore</button>
+      <p class="fine-print">On submit, the pipeline below runs against mock APIs (~5 seconds) then adds this
+      applicant to the RM Console queue.</p>
+    </form>
+
+    <div class="card seed-note">
+      <strong>Try the demo instantly:</strong>
+      <div class="seed-buttons" id="seed-buttons"></div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE PIPELINE ============ -->
+  <section class="view" id="view-pipeline">
+    <h2>Signal pipeline</h2>
+    <p class="muted">Submit an application on the Apply tab to watch this run live. Each stage calls its mock
+    API, shows the raw payload, and feeds the scoring engine below.</p>
+
+    <div class="pipeline-track" id="pipeline-track">
+      <div class="p-step" data-step="whatsapp"><span class="p-num">1</span><span class="p-label">WhatsApp<br/>Micro-Filter</span><span class="p-status">idle</span></div>
+      <div class="p-step" data-step="video"><span class="p-num">2</span><span class="p-label">Video KYC<br/>Consistency</span><span class="p-status">idle</span></div>
+      <div class="p-step" data-step="voice"><span class="p-num">3</span><span class="p-label">AI Voice<br/>Callback</span><span class="p-status">idle</span></div>
+      <div class="p-step" data-step="cibil"><span class="p-num">4</span><span class="p-label">CIBIL Score<br/>Pull</span><span class="p-status">idle</span></div>
+      <div class="p-step" data-step="aa"><span class="p-num">5</span><span class="p-label">Account<br/>Aggregator</span><span class="p-status">idle</span></div>
+      <div class="p-step" data-step="scoring"><span class="p-num">6</span><span class="p-label">Composite<br/>TrustScore</span><span class="p-status">idle</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Raw signal payloads (mock)</h3>
+        <pre id="signal-log" class="log">No application submitted yet.</pre>
+      </div>
+      <div class="card">
+        <h3>Score breakdown</h3>
+        <div id="score-breakdown" class="score-breakdown">
+          <div class="empty-state">Scores will appear here once the pipeline finishes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RM CONSOLE ============ -->
+  <section class="view" id="view-console">
+    <h2>RM Console — Lead Queue</h2>
+    <p class="muted">Every applicant scored in this session appears here, prioritised by blended TrustScore.
+    Seeded with five sample leads so the queue isn't empty on first load.</p>
+    <div class="console-layout">
+      <div class="queue-list" id="queue-list"></div>
+      <div class="lead-detail card" id="lead-detail">
+        <div class="empty-state">Select a lead from the queue to see its full score breakdown and AI-generated
+        RM notes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="view" id="view-impact">
+    <h2>Impact Dashboard</h2>
+    <p class="muted">Live numbers computed from every lead currently in this session's RM Console — submit a
+    few applications on the Apply tab and watch this update.</p>
+
+    <div class="stat-row" id="impact-stats"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Lead distribution by RAG bucket</h3>
+        <div id="rag-distribution"></div>
+      </div>
+      <div class="card">
+        <h3>Today vs. TrustScore-projected funnel</h3>
+        <p class="muted" style="font-size:0.82rem;margin-top:-0.4rem;">Illustrative — based on IDBI's stated
+        ~1% baseline and this pitch's 3-5x pilot target, not this demo session's small sample.</p>
+        <div id="funnel-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view" id="view-about">
+    <h2>How TrustScore works</h2>
+    <div class="about-grid">
+      <div class="card">
+        <h3>1. Two independent scores</h3>
+        <p><strong>Intent Score</strong> — built from WhatsApp completion, Video-KYC verbal consistency, and
+        AI voice callback confirmation. Answers "is this a genuine applicant or a window shopper?"</p>
+        <p><strong>Capacity Score</strong> — blends the CIBIL bureau score with Account-Aggregator behavioral
+        data (cash-flow stability, spending discipline, overdraft history). Bureau data is enriched, never
+        replaced.</p>
+      </div>
+      <div class="card">
+        <h3>2. Cross-channel consistency</h3>
+        <p>What the applicant said on video, on the voice call, and in the WhatsApp flow is compared. Large
+        mismatches lower the score and are flagged for RM review — they are never used to auto-reject.</p>
+      </div>
+      <div class="card">
+        <h3>3. Human-in-the-loop, always</h3>
+        <p>TrustScore only prioritises the queue and explains its reasoning in the RM notes panel. The RM or
+        underwriter makes every final call — matching what IDBI's mentors described in the AMA.</p>
+      </div>
+      <div class="card">
+        <h3>4. Compliance by design</h3>
+        <ul>
+          <li>RBI Fair Practices Code — calling window and script constraints enforced by the scheduler, not the model.</li>
+          <li>DPDP consent captured before video, voice, or WhatsApp data is touched.</li>
+          <li>Every AI-assisted decision is logged for audit.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Swapping mock APIs for production ones</h3>
+      <p>Every function in <code>mock-api.js</code> is named and shaped to match a real integration:</p>
+      <table class="swap-table">
+        <thead><tr><th>Mock function</th><th>Replace with</th></tr></thead>
+        <tbody>
+          <tr><td><code>mockWhatsAppCheck()</code></td><td>WhatsApp Business API webhook</td></tr>
+          <tr><td><code>mockVideoKYC()</code></td><td>Your Video-KYC vendor's ASR + consistency-match API</td></tr>
+          <tr><td><code>mockVoiceCallback()</code></td><td>IVR / voice-AI platform callback payload</td></tr>
+          <tr><td><code>mockCIBILPull()</code></td><td>TransUnion CIBIL API Marketplace</td></tr>
+          <tr><td><code>mockAccountAggregator()</code></td><td>Sahamati / Account Aggregator consent data pull</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  IDBI Innovate 2026 · Track 2 — Prospect Assist AI · Prototype for hackathon demo purposes only — all data is mock/synthetic
+</footer>
+
+<script src="mock-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
